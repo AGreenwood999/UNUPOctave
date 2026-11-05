@@ -1,3 +1,5 @@
+% TODO: Update this documentation, missing suffix capabilities
+%
 % select_wells  Logical index of plate wells matching a given name/pattern.
 %
 %   IDX = select_wells(PLATEMAP, PATTERN) returns a logical index into

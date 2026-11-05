@@ -1,7 +1,7 @@
 function data = load_magnetometry_data(filename, mass_g)
     [data._num, data._txt, data._raw] = xlsread(filename);
 
-    % TODO: This should error if it's not found
+    % TODO: This should error if it's not/more than one are found
     idx = cellfun(@(x) strcmp(x, "G cm^3"), data._txt);
     [i,j] = find(idx);
 

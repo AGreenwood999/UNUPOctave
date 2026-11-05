@@ -16,7 +16,24 @@
 %                 SCATTER_OPTS and LINE_OPTS, purely so a legend entry can
 %                 show a combined "circle with a line through it" marker
 function [h_scatter, h_line, h_leg] = add_standards_curve_to_axis(ax, data, scatter_opts, line_opts)
-    h_scatter = plot(ax, data.standards.X, data.standards.Y, "LineStyle", "none", "marker", "o", scatter_opts{:});
+    if nargin == 2 
+        scatter_opts = {
+            "color", "red",...
+            "markersize", 15,...
+            "marker", "x"
+        };
+        line_opts = {
+            "color", "red",...
+            "linewidth", 2
+        };
+    end
+
+    if !ishold(ax)
+        warning("Hold not active for axis when calling 'add_standards_curve_to_axis'. This function fails without hold on, turning on...")
+        hold on
+    end
+
+    h_scatter = plot(ax, data.standards.X, data.standards.Y, "LineStyle", "none", "marker", "x", scatter_opts{:});
     h_line = plot(ax, data.standards.X, polyval(data.standards.params, data.standards.X), line_opts{:});
 
     % this makes a dummy plot that allows the legend to display a special marker that is a circle with 

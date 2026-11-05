@@ -18,6 +18,23 @@
 %                 SCATTER_OPTS and LINE_OPTS, purely so a legend entry can
 %                 show a combined "circle with a line through it" marker
 function [h_scatter, h_line, h_leg] = add_sample_to_axis(ax, x, sample, scatter_opts, line_opts)
+    if nargin == 3
+        scatter_opts = {
+            "color", "red",...
+            "markersize", 10
+        };
+        line_opts = {
+            "color", "red",...
+            "linewidth", 2
+        };
+    end
+
+    if !ishold(ax)
+        warning("Hold not active for axis when calling 'add_sample_to_axis'. This function fails without hold on, turning on...")
+        hold on
+    end
+
+
     h_scatter = plot(ax, repmat(x, [1, length(sample.absorbance)]), sample.absorbance, "LineStyle", "none", "marker", "o", scatter_opts{:});
     h_line = yline(ax, mean(sample.absorbance), line_opts{:});
 

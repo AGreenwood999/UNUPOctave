@@ -25,6 +25,11 @@
 %              e.g. legend(leg, labels), to show "Sample A" rather than
 %              the sanitized struct field name "SampleA".
 function [hs, leg, labels] = add_all_samples_to_axis(ax, data, scatter_opts, line_opts)
+    if nargin == 2
+        scatter_opts = {};
+        line_opts = {};
+    end
+
     names = fieldnames(data.samples);
 
     % One evenly-spaced color per sample, sampled from the current colormap.
